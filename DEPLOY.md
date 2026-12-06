@@ -15,14 +15,16 @@ site (`heroes.html`, `items.html`, …) — `.htaccess` rewrites them to `page.p
 `.htaccess` blocks web access to `inc/`, `database/` and `_ADMIN/_config/`. Site images are served from `_ADMIN/images/`. Requires `mod_rewrite` (on by default).
 
 ## Updating content (the normal workflow)
-Game text still lives in the Python scripts (`item_cards.py`, `spell_cards.py`, …) so the PDFs and the
-website never disagree. After any change:
+Game text lives in the Python scripts (`item_cards.py`, `spell_cards.py`, …) so the PDFs and the
+website never disagree. After any change run `python3 publish_site.py "message"`: it regenerates everything,
+pushes to GitHub and the Deploy workflow copies it to Hostinger. The site then loads the new `seed.sql`
+by itself (auto-sync), or use the **Update** tab in `admin.php` to load it by hand. Manual route:
 
     python3 gen_*_page.py        # (loop) — refreshes website/*.html, needed for prose pages
     python3 export_site_data.py  # rebuilds php_site/database/schema.sql + seed.sql
 
-Then re-import `seed.sql` in phpMyAdmin (it is safe to re-run with `schema.sql` first — it drops and
-recreates the tables). New images/PDFs go in `images/`, `pdfs/`, `downloads/` as before.
+then upload and click Update (or re-import `seed.sql` in phpMyAdmin after `schema.sql`). New images/PDFs go in
+`_ADMIN/images/`, `pdfs/`, `downloads/`.
 
 ## Local preview
     php -S 127.0.0.1:8080 dev-router.php      # uses the bundled SQLite copy; no MySQL needed
