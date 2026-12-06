@@ -109,6 +109,12 @@ switch ($slug) {
         }
         break;
     case 'miniatures':
+        // The 3D-print STL zip is far too big for the repo: it is uploaded to downloads/ on the server by hand.
+        // Its button shows only once the file is there.
+        $stl = __DIR__ . '/downloads/Ellowyn_STLs.zip';
+        if (is_file($stl))
+            echo '<div class="dl-btn-wrap"><a class="btn dl-btn" href="downloads/Ellowyn_STLs.zip" download><span class="arrow">&darr;</span> '
+               . 'Download STL Files for 3D Printing (.zip, ' . number_format(filesize($stl) / 1048576) . ' MB)</a></div>';
         echo '<div class="mini-grid">';
         foreach (q('SELECT * FROM miniatures ORDER BY sort_order') as $m)
             echo '<div class="mini-card"><a href="' . e($m['image']) . '" target="_blank" rel="noopener"><img src="' . e($m['image'])

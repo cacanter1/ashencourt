@@ -6,3 +6,4 @@ database/.sync.lock
 database/ellowyn_test.sqlite
 dev-router.php
 .DS_Store
+downloads/Ellowyn_STLs.zip
