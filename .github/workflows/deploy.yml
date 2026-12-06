@@ -1,0 +1,64 @@
+# Copies the site to Hostinger over SSH every time main is pushed (or by hand: Actions > Deploy > Run workflow).
+# It only adds and updates files: it never deletes anything on the server and never touches the config
+# (see .deployignore). Afterwards it opens the home page once, which makes the site load any new
+# database/seed.sql by itself (see inc/sync.php).
+#
+# Secrets (repo Settings > Secrets and variables > Actions):
+#   SSH_HOST, SSH_PORT, SSH_USER, SSH_KEY   same values as the evcon.pro repo
+#   SSH_PATH   the site's public_html folder, e.g. /home/USER/domains/ashencourt.com/public_html
+#   SITE_URL   optional, e.g. https://ashencourt.com  (used to trigger the content load right away)
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: deploy-${{ github.ref_name }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_PORT: ${{ secrets.SSH_PORT }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_PATH: ${{ secrets.SSH_PATH }}
+      SSH_KEY: ${{ secrets.SSH_KEY }}
+      SITE_URL: ${{ secrets.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check settings
+        id: check
+        run: |
+          if [ -z "$SSH_HOST" ] || [ -z "$SSH_USER" ] || [ -z "$SSH_PATH" ] || [ -z "$SSH_KEY" ]; then
+            echo "Deploy secrets are not set yet, so nothing was deployed."
+            echo "ready=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up SSH
+        if: steps.check.outputs.ready == 'yes'
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "${SSH_PORT:-22}" "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Copy files
+        if: steps.check.outputs.ready == 'yes'
+        run: |
+          # Safety: refuse a path that isn't a public_html folder.
+          case "$SSH_PATH" in */public_html|*/public_html/*) ;; *) echo "SSH_PATH must be a public_html folder"; exit 1;; esac
+          rsync -rlz --checksum --itemize-changes --exclude-from=.deployignore \
+            -e "ssh -i ~/.ssh/deploy_key -p ${SSH_PORT:-22}" \
+            ./ "$SSH_USER@$SSH_HOST:${SSH_PATH%/}/"
+
+      - name: Load new content
+        if: steps.check.outputs.ready == 'yes' && env.SITE_URL != ''
+        run: |
+          # The first page view after a deploy loads a changed database/seed.sql (a backup is saved first).
+          sleep 3
+          curl -fsS -o /dev/null -w "Site answered %{http_code}\n" "${SITE_URL%/}/index.html" || echo "Site did not answer; it will load the content on the next visit."

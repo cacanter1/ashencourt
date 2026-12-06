@@ -1,0 +1,485 @@
+/* Ellowyn Chronicles: Realms of Ruin — site stylesheet
+   Design tokens, grounded in the existing PDF palette:
+   Base:    #0D0B1E (void), #14122A (panel), #1C1936 (panel-raised)
+   Text:    #EDEAE2 (parchment), #9C97AE (muted)
+   Purple:  #7F77DD / #3C3489  — Rift, Arcane, general accent
+   Coral:   #D85A30 / #712B13  — Blight, Danger, Dark Pacts
+   Teal:    #2BB58C / #085041  — Nature, Common, Safe
+   Amber:   #D89A3E / #633806  — Warning, Grim, Gold
+   Display: 'Cormorant Garamond' — literary, restrained, not stock-fantasy
+   Body:    'Work Sans'
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --void: #0D0B1E;
+  --panel: #14122A;
+  --panel-raised: #1C1936;
+  --border: #2C2850;
+  --parchment: #EDEAE2;
+  --muted: #9C97AE;
+
+  --purple: #7F77DD;
+  --purple-deep: #3C3489;
+  --coral: #D85A30;
+  --coral-deep: #712B13;
+  --teal: #2BB58C;
+  --teal-deep: #085041;
+  --amber: #D89A3E;
+  --amber-deep: #633806;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--void);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(127,119,221,0.14), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(216,90,48,0.08), transparent);
+  color: var(--parchment);
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .display {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--parchment);
+  margin: 0 0 0.4em 0;
+}
+
+h1 { font-size: 3rem; line-height: 1.05; }
+h2 { font-size: 2rem; margin-top: 2.2em; }
+h3 { font-size: 1.4rem; font-weight: 600; }
+
+p { color: var(--parchment); }
+.muted { color: var(--muted); }
+
+a { color: var(--purple); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+
+/* ── Sidebar nav ─────────────────────────────────────── */
+.sidenav {
+  position: absolute; top: 0; left: 0;
+  width: 230px;
+  background: rgba(13,11,30,0.97);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid var(--border);
+  padding: 1.8rem 1.1rem 2rem;
+  display: flex; flex-direction: column; gap: 0.15rem;
+  z-index: 100;
+  transition: transform 0.25s ease;
+}
+.sidenav .brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--parchment);
+  margin-bottom: 1.6rem;
+  padding: 0 0.7rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.sidenav .brand::before {
+  content: "";
+  width: 8px; height: 8px; border-radius: 2px;
+  background: var(--coral);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+.sidenav .brand:hover { text-decoration: none; color: var(--purple); }
+.sidenav .brand:hover::before { background: var(--purple); }
+
+.sidenav a.navlink {
+  font-size: 0.88rem;
+  color: var(--muted);
+  padding: 0.6rem 0.7rem;
+  border-radius: 7px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.sidenav a.navlink:hover {
+  color: var(--parchment);
+  text-decoration: none;
+  background: rgba(255,255,255,0.05);
+}
+.sidenav a.navlink.active {
+  color: var(--parchment);
+  background: rgba(127,119,221,0.16);
+}
+.sidenav a.navlink.downloads-link { margin-top: 1.2rem; }
+
+.navgroup { margin-top: 0.9rem; display: flex; flex-direction: column; gap: 0.1rem; }
+.navgroup-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  opacity: 0.65;
+  font-weight: 600;
+  padding: 0 0.7rem;
+  margin-bottom: 0.35rem;
+}
+.navgroup a {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--muted);
+  padding: 0.55rem 0.7rem 0.55rem 1.15rem;
+  border-radius: 7px;
+  border-left: 2px solid transparent;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.navgroup a:hover {
+  color: var(--parchment);
+  text-decoration: none;
+  background: rgba(255,255,255,0.05);
+}
+.navgroup a.active {
+  color: var(--parchment);
+  background: rgba(127,119,221,0.16);
+  border-left-color: var(--purple);
+}
+
+.sidenav a:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+/* Mobile: sidebar becomes an off-canvas drawer, toggled by a hamburger button */
+.sidebar-toggle { display: none; }
+.sidenav-overlay { display: none; }
+
+@media (max-width: 900px) {
+  .sidenav {
+    position: fixed; top: 0; bottom: 0;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    box-shadow: 8px 0 32px rgba(0,0,0,0.5);
+  }
+  .sidenav.open { transform: translateX(0); }
+
+  .sidebar-toggle {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px;
+    position: fixed; top: 1rem; left: 1rem; z-index: 101;
+    width: 44px; height: 44px;
+    border-radius: 9px;
+    background: rgba(13,11,30,0.9);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .sidebar-toggle span {
+    width: 18px; height: 2px;
+    background: var(--parchment);
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .sidebar-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .sidebar-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .sidebar-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .sidenav-overlay {
+    display: block;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 99;
+  }
+  .sidenav-overlay.open { opacity: 1; pointer-events: auto; }
+}
+
+/* ── Layout ──────────────────────────────────────────── */
+.page-content { margin-left: 230px; }
+@media (max-width: 900px) { .page-content { margin-left: 0; padding-top: 3.5rem; } }
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+.wrap-wide { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+
+
+.hero {
+  padding: 2.5rem 1.5rem 0.5rem;
+  text-align: center;
+}
+.hero.hero-lead { padding: 4.5rem 1.5rem 2rem; }
+.hero .eyebrow {
+  font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--coral); font-weight: 600; margin-bottom: 0.8rem;
+}
+.hero h1 { font-size: 3.4rem; }
+.hero .tagline {
+  max-width: 640px; margin: 1rem auto 0;
+  color: var(--muted); font-size: 1.08rem;
+}
+
+/* ── Blight Track signature element ───────────────────── */
+.blighttrack { display: flex; gap: 3px; max-width: 760px; margin: 2.5rem auto 0.6rem; }
+.blighttrack .cell {
+  flex: 1; aspect-ratio: 1 / 1.15;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.1rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  animation: rise 0.6s backwards ease-out;
+}
+.blighttrack .cell:nth-child(n) { animation-delay: calc(var(--i) * 0.04s); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.blighttrack .safe { background: rgba(43,181,140,0.16); color: var(--teal); }
+.blighttrack .grim { background: rgba(216,154,62,0.16); color: var(--amber); }
+.blighttrack .forsaken { background: rgba(216,90,48,0.2); color: var(--coral); }
+
+/* ── Section nav grid (index page) ──────────────────── */
+.section-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1rem; margin-top: 1.5rem;
+}
+.section-card {
+  display: block; padding: 1.2rem 1.3rem;
+  background: var(--panel);
+  border: 1px solid var(--border); border-radius: 10px;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.section-card:hover {
+  text-decoration: none; transform: translateY(-2px);
+  border-color: var(--accent, var(--purple));
+  background: var(--panel-raised);
+}
+.section-card .count {
+  font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.7rem;
+  color: var(--accent, var(--purple));
+}
+.section-card .label { display: block; margin-top: 0.15rem; font-weight: 600; color: var(--parchment); }
+.section-card .desc { display: block; margin-top: 0.3rem; font-size: 0.82rem; color: var(--muted); }
+
+/* ── Cards (generic content card used across section pages) ── */
+.ec-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent, var(--purple));
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1rem;
+  overflow: hidden; /* contains floated portraits so they don't spill past the card edge */
+}
+/* Belt-and-braces clearfix: keeps .ec-card's height honest even if overflow is
+   ever relaxed for some variant (e.g. a future dropdown/tooltip inside a card). */
+.ec-card::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+.ec-card h3 { margin-bottom: 0.3rem; }
+.ec-card .meta { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.6rem; }
+.ec-card .tag {
+  display: inline-block; font-size: 0.72rem; font-weight: 600;
+  padding: 0.15rem 0.55rem; border-radius: 999px;
+  background: rgba(127,119,221,0.16); color: var(--purple);
+  margin-right: 0.4rem;
+}
+.ec-card .flavour { font-style: italic; color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; }
+.ec-card .stat-row { display: flex; gap: 1.2rem; margin: 0.5rem 0; flex-wrap: wrap; }
+.ec-card .stat { font-size: 0.85rem; }
+.ec-card .stat b { color: var(--parchment); }
+
+/* .grid-2 / .grid-3 removed — superseded by Bootstrap's .row/.col-md-* grid */
+
+/* ── Tables ──────────────────────────────────────────── */
+table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* ── Rule blocks (index rules primer) ───────────────── */
+.rule-block {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 1rem;
+}
+.rule-block .rb-label {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-weight: 600; color: var(--accent, var(--purple));
+  font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+.rule-block .rb-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: rgba(127,119,221,0.16); color: var(--accent, var(--purple));
+  font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.rule-block p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+.rule-block p b { color: var(--parchment); }
+
+.story-block { max-width: 680px; margin: 2.5rem auto; }
+.story-block p { font-style: italic; color: var(--muted); font-size: 0.95rem; line-height: 1.75; margin-bottom: 1.1rem; }
+
+.lore-block {
+  max-width: 680px; margin: 3rem auto;
+  border-left: 2px solid var(--coral-deep);
+  padding: 0 1.5rem 0 1.5rem;
+}
+.lore-block p { font-style: italic; color: var(--muted); font-size: 0.95rem; line-height: 1.75; margin-bottom: 1.1rem; }
+
+.divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 3rem 0; }
+
+footer { text-align: center; padding: 3rem 1.5rem 2rem; color: var(--muted); font-size: 0.82rem; }
+
+.pill-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
+.pill { font-size: 0.78rem; padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+
+/* ── Download links ──────────────────────────────────────── */
+.dl-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.85rem; font-weight: 600;
+  padding: 0.55rem 1rem; border-radius: 8px;
+  background: rgba(127,119,221,0.14); color: var(--purple);
+  border: 1px solid rgba(127,119,221,0.35);
+  margin-top: 1.2rem;
+}
+.dl-btn:hover { text-decoration: none; background: rgba(127,119,221,0.24); }
+.dl-btn .arrow { font-size: 0.9rem; }
+.dl-btn-wrap { text-align: center; }
+.dl-row { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 1.2rem; }
+.dl-row .dl-btn { margin-top: 0; }
+.downloads-list .ec-card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.downloads-list .ec-card h3 { margin: 0; }
+.downloads-list .ec-card .desc { font-size: 0.85rem; color: var(--muted); margin-top: 0.15rem; }
+
+.npc-portrait {
+  display: block;
+  width: 100%; height: auto;
+  max-width: 550px;
+  margin: 0.5rem auto 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+/* Shared float-right card portrait, used by item/monster/story/spell/quest cards.
+   Kept as one rule to avoid the same five properties drifting out of sync. */
+.monster-portrait,
+.item-portrait,
+.story-portrait,
+.spell-portrait,
+.quest-portrait {
+  float: right;
+  max-width: 200px;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  margin: 0 0 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 480px) {
+  /* On narrow screens a 200px floated portrait leaves almost no room for text
+     beside it, so stack the image above the card body instead of floating it. */
+  .monster-portrait,
+  .item-portrait,
+  .story-portrait,
+  .spell-portrait,
+  .quest-portrait {
+    float: none;
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto 0.9rem;
+  }
+}
+
+.fate-icon-image {
+  display: block;
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 0.9rem;
+  border: 2px solid var(--border);
+}
+.ec-card.fate-card { text-align: center; }
+.ec-card.fate-card h3 { margin-top: 0.2rem; }
+
+/* ── Tile images ──────────────────────────────────────────── */
+.tile-image {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+  border-radius: 8px; margin-bottom: 0.9rem;
+  border: 1px solid var(--border);
+}
+.ec-card.tile-card { padding-top: 1rem; }
+
+.hero-card-image {
+  width: 100%; height: auto; display: block;
+  border-radius: 10px; margin-bottom: 1rem;
+  border: 1px solid var(--border);
+}
+.hero-full-card { max-width: 800px; margin: 0 auto 2.5rem; }
+.hero-full-card .ec-card { border-left-width: 1px; }
+
+.ultimate-card-image {
+  width: 240px; max-width: 100%; height: auto; display: block;
+  flex: 0 0 240px; align-self: flex-start;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.ultimate-full-card {
+  max-width: 800px; margin: 0 auto 2.5rem;
+  display: flex; flex-direction: row-reverse; align-items: flex-start; gap: 1.25rem;
+}
+.ultimate-full-card .ec-card { border-left-width: 1px; flex: 1 1 auto; min-width: 0; margin: 0; }
+@media (max-width: 700px) {
+  .ultimate-full-card { flex-direction: column; align-items: stretch; gap: 1rem; }
+  .ultimate-card-image { width: 200px; flex: 0 0 auto; align-self: flex-end; }
+}
+
+.darkpact-card-image {
+  width: 100%; height: auto; display: block;
+  border-radius: 10px; margin-bottom: 1rem;
+  border: 1px solid var(--border);
+}
+.darkpact-full-card { max-width: 800px; margin: 0 auto 2.5rem; }
+.darkpact-full-card .ec-card { border-left-width: 1px; }
+
+.banner-image {
+  display: block;
+  width: calc(100% - 3rem);
+  height: auto;
+  border-radius: 12px;
+  margin: 2rem auto 0;
+  border: 1px solid var(--border);
+  max-width: 800px;
+}
+
+/* Tier / element color helpers, reused per section */
+.tier-common { --accent: var(--teal); }
+.tier-elite { --accent: var(--amber); }
+.tier-boss { --accent: var(--coral); }
+
+.dl-btn-wrap + .ultimate-full-card { margin-top: 1.75rem; }
+
+/* Nav sub-link (nested under Design Guide) */
+.sidenav a.navlink.navsub { margin-top: 0.1rem; padding-left: 1.6rem; font-size: 0.88rem; }
+
+/* Miniatures gallery */
+.mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.25rem; margin: 1.75rem 0; }
+.mini-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.mini-card img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.mini-card .mini-info { padding: 0.75rem 0.9rem 0.9rem; }
+.mini-card h3 { font-size: 1.05rem; margin: 0 0 0.15rem; }
+.mini-card .mini-role { color: var(--muted); font-size: 0.85rem; }
+.mini-card .mini-dl { display: inline-block; margin-top: 0.5rem; font-size: 0.82rem; }
+
+/* Live card filter (PHP site, jQuery) */
+.card-filter { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 1.25rem 0; }
+.card-filter .form-control { max-width: 320px; background: var(--panel); border-color: var(--border); color: inherit; }
+.card-filter .form-select { max-width: 220px; background-color: var(--panel); border-color: var(--border); color: inherit; }
+.card-filter-count { color: var(--muted); font-size: .85rem; }

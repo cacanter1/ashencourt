@@ -1,0 +1,15 @@
+# Ellowyn Chronicles — Apache config (Hostinger)
+DirectoryIndex index.php
+RewriteEngine On
+
+# Keep the original *.html URLs working: /heroes.html -> page.php?p=heroes
+RewriteRule ^([a-z0-9-]+)\.html$ page.php?p=$1 [L,QSA]
+
+# Never serve code, config or database files
+RewriteRule ^(inc|database|_ADMIN/_config)/ - [F,L]
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(jpg|png|css|js|pdf|zip)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+</IfModule>

@@ -1,0 +1,12 @@
+# Never copied to the server. Files listed here are also never touched there.
+/.git/
+/.github/
+/.gitignore
+/.deployignore
+/README.md
+/_ADMIN/_config/config.php
+/_ADMIN/_config/config.local.php
+/database/.seed_synced
+/database/.sync.lock
+/database/ellowyn_test.sqlite
+/dev-router.php

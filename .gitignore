@@ -1,0 +1,8 @@
+# Server-only files: never in the repo
+_ADMIN/_config/config.php
+_ADMIN/_config/config.local.php
+database/.seed_synced
+database/.sync.lock
+database/ellowyn_test.sqlite
+dev-router.php
+.DS_Store
