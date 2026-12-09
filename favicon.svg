@@ -1,1 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><radialGradient id="g" cx="50%" cy="60%" r="62%"><stop offset="0" stop-color="#fff1d0"/><stop offset=".28" stop-color="#f08a4b"/><stop offset=".55" stop-color="#e8643c"/><stop offset=".8" stop-color="#4a33a8"/><stop offset="1" stop-color="#1b1440"/></radialGradient></defs><rect width="512" height="512" rx="112" fill="#0d0b1e"/><path d="M132 436 V252 Q132 138 256 64 Q380 138 380 252 V436 Z" fill="url(#g)" stroke="#8577e0" stroke-width="20" stroke-linejoin="round"/><rect x="104" y="436" width="304" height="24" rx="6" fill="#8577e0"/><polygon points="262,118 240,206 268,236 236,330 258,352 250,402 276,318 252,290 280,224 256,196" fill="#fff6e4"/><polygon points="430,70 448,96 430,122 412,96" fill="#e8643c"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="g" cx="62%" cy="42%" r="70%">
+    <stop offset="0" stop-color="#ffd6d6"/>
+    <stop offset=".25" stop-color="#e5383b"/>
+    <stop offset=".55" stop-color="#a4161a"/>
+    <stop offset=".85" stop-color="#2b4fc4"/>
+    <stop offset="1" stop-color="#0d1847"/>
+  </radialGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="#0d0b1e"/>
+<!-- head, swept-back horns and neck in one silhouette, facing right -->
+<path d="M118 472
+         C128 402 138 352 174 306
+         Q118 252 48 176
+         Q140 212 204 248
+         Q168 168 104 100
+         Q212 146 258 212
+         L300 202 L332 182 L334 212
+         L450 246 Q478 258 468 288
+         L388 302 L336 300
+         L446 332 Q436 354 410 356
+         Q330 358 292 338
+         C262 382 256 426 268 472 Z"
+      fill="url(#g)" stroke="#5b8cff" stroke-width="16" stroke-linejoin="round"/>
+<!-- fangs -->
+<path d="M398 302 L407 322 L416 301 Z M426 298 L434 316 L442 296 Z" fill="#fff6e4"/>
+<!-- neck spines -->
+<path d="M140 400 L100 392 L146 370 Z M154 348 L114 334 L164 318 Z" fill="#5b8cff"/>
+<!-- eye and nostril -->
+<path d="M292 250 Q318 230 346 246 Q318 262 292 250 Z" fill="#fff6e4"/>
+<path d="M316 240 L322 254" stroke="#0d1847" stroke-width="6" stroke-linecap="round"/>
+<circle cx="440" cy="262" r="7" fill="#0d1847"/>
+</svg>

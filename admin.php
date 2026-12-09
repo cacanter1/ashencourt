@@ -63,7 +63,7 @@ function head(string $title): void { ?>
 <meta name="robots" content="noindex,nofollow">
 <title><?= e($title) ?> · Ellowyn Admin</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-<link rel="icon" href="favicon.ico?v=3" sizes="any">
+<link rel="icon" href="favicon.ico?v=4" sizes="any">
 <style>
  body{background:#12101c} .navbar{background:#1b1730!important;border-bottom:1px solid #3b2a5a}
  .card{background:#1b1730;border-color:#3b2a5a} .table{--bs-table-bg:transparent}

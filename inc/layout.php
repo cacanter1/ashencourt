@@ -10,12 +10,12 @@ function render_head(string $title): void { ?>
 <title><?= $title ?></title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
-<link rel="icon" href="favicon.ico?v=3" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=3">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png?v=3">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
+<link rel="icon" href="favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png?v=4">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 </head>
 <body>
 <?php }
