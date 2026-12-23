@@ -63,10 +63,12 @@ function card_quest(array $c): string {
 
 function card_encounter(array $c): string {
     $d = $c['d'];
+    $st = fn(string $k): string => !empty($d[$k]) ? "<em>{$d[$k]}</em> " : '';
     return '<div class="col-md-6 js-card"' . attrs($c) . '><div class="ec-card">'
       . "<div class=\"meta\">{$d['type']} &middot; Test: {$d['test']}</div><h3>" . e($c['name']) . '</h3>'
-      . "<p class=\"flavour\">{$d['narrative']}</p><p><b>Success:</b> {$d['success']}</p><p><b>Failure:</b> {$d['failure']}</p>"
-      . "<p class=\"muted\"><b>Glory Branch:</b> {$d['clue']}</p></div></div>";
+      . "<p class=\"flavour\">{$d['narrative']}</p><p><b>Success:</b> " . $st('success_res') . "{$d['success']}</p>"
+      . "<p><b>Failure:</b> " . $st('failure_res') . "{$d['failure']}</p>"
+      . "<p class=\"muted\"><b>Glory Branch:</b> " . $st('clue_res') . "{$d['clue']}</p></div></div>";
 }
 
 function card_ultimate(array $c): string {
