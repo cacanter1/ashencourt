@@ -398,7 +398,15 @@ footer { text-align: center; padding: 3rem 1.5rem 2rem; color: var(--muted); fon
 .dl-btn-wrap { text-align: center; }
 .dl-row { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 1.2rem; }
 .dl-row .dl-btn { margin-top: 0; }
-.downloads-list .ec-card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.downloads-list .ec-card { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+/* The card clearfix would be a third flex item and push the button off the right edge */
+.downloads-list .ec-card::after { content: none; }
+.downloads-list .ec-card > div { flex: 1 1 auto; min-width: 0; }
+.downloads-list .ec-card .dl-btn { flex: 0 0 auto; width: 11.5rem; justify-content: center; margin: 0; white-space: nowrap; }
+@media (max-width: 600px) {
+  .downloads-list .ec-card { flex-direction: column; align-items: stretch; }
+  .downloads-list .ec-card .dl-btn { width: 100%; }
+}
 .downloads-list .ec-card h3 { margin: 0; }
 .downloads-list .ec-card .desc { font-size: 1rem; color: var(--muted); margin-top: 0.15rem; }
 
