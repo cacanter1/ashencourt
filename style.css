@@ -115,7 +115,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 .sidenav .brand {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 1.38rem;
   line-height: 1.25;
   letter-spacing: 0.06em;
   color: var(--gold);
@@ -129,9 +129,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 .sidenav a.navlink,
 .navgroup a {
   display: block;
-  font-size: 1.02rem;
+  font-size: 1.22rem;
   color: var(--muted);
-  padding: 0.32rem 0.7rem;
+  padding: 0.38rem 0.7rem;
   border-left: 2px solid transparent;
   border-radius: 0;
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
@@ -154,7 +154,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 .navgroup-label {
   font-family: var(--body);
   font-style: italic;
-  font-size: 0.95rem;
+  font-size: 1.14rem;
   color: var(--gold);
   opacity: 0.8;
   padding: 0 0.7rem;
@@ -163,7 +163,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 .navgroup + .navlink { margin-top: 1rem; }
 
 /* Nav sub-link (nested under Design Guide) — same indent as group links */
-.sidenav a.navlink.navsub { padding-left: 1.5rem; font-size: 0.97rem; }
+.sidenav a.navlink.navsub { padding-left: 1.5rem; font-size: 1.16rem; }
 
 .sidenav a:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 
