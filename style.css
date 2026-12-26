@@ -9,11 +9,15 @@
    Tiers use the card attribute hues:
             #4C9A5A AGI green (Common / Safe)   #C9A24A gold (Elite / Grim)
             #B33A3A STR red (Boss / Blight)     #8B6CCF WIS violet (Rift / Arcane)
-   Display: 'Cinzel' — titles, brand, headings (as on the printed cards)
-   Body:    'Crimson Pro' — body and flavour text
+   Display: 'Uncial Antiqua' — titles, brand, headings, numbers (one weight: never bold it)
+   Body:    'IM Fell English' — body, flavour and nav text (regular + italic only),
+            with digits from a Crimson Pro subset
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Uncial+Antiqua&display=swap');
+/* IM Fell only has old-style figures (1 looks like I), so numbers (body and headings) come from a
+   digits-only subset of Crimson Pro listed first in --body and --display. */
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital@0;1&text=0123456789&display=swap');
 
 :root {
   --void: #12161D;
@@ -44,8 +48,8 @@
   --amber: var(--gold);
   --amber-deep: #6E5622;
 
-  --display: 'Cinzel', 'Trajan Pro', Georgia, serif;
-  --body: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --display: 'Crimson Pro', 'Uncial Antiqua', Georgia, serif;
+  --body: 'Crimson Pro', 'IM Fell English', Georgia, 'Times New Roman', serif;
 }
 
 * { box-sizing: border-box; }
@@ -69,13 +73,13 @@ body {
 
 h1, h2, h3, h4, .display {
   font-family: var(--display);
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 400;
+  letter-spacing: 0;
   color: var(--parchment);
   margin: 0 0 0.45em 0;
 }
 
-h1 { font-size: 2.6rem; line-height: 1.1; font-weight: 700; }
+h1 { font-size: 2.6rem; line-height: 1.1; }
 h2 {
   font-size: 1.55rem; margin-top: 2.4em;
   padding-bottom: 0.45rem;
@@ -88,7 +92,7 @@ h2::after {
 }
 .hero h2, .section-card h2, .ec-card h2 { border-bottom: 0; padding-bottom: 0; }
 .hero h2::after, .section-card h2::after, .ec-card h2::after { content: none; }
-h3 { font-size: 1.12rem; font-weight: 600; letter-spacing: 0.03em; }
+h3 { font-size: 1.12rem; font-weight: 400; letter-spacing: 0.01em; }
 
 p { color: var(--parchment); }
 .muted { color: var(--muted); }
@@ -114,7 +118,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 }
 .sidenav .brand {
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: 1.38rem;
   line-height: 1.25;
   letter-spacing: 0.06em;
@@ -232,7 +236,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   margin-bottom: 0.4rem;
 }
 .hero h1 { font-size: 3rem; }
-.hero.hero-lead h1 { font-size: 3.6rem; letter-spacing: 0.04em; }
+.hero.hero-lead h1 { font-size: 3.6rem; letter-spacing: 0.01em; }
 .hero .tagline {
   max-width: 620px; margin: 1rem auto 0;
   color: var(--muted); font-size: 1.2rem; line-height: 1.55;
@@ -249,7 +253,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   flex: 1; aspect-ratio: 1 / 1.15;
   border-radius: 2px;
   display: flex; align-items: center; justify-content: center;
-  font-family: var(--display); font-weight: 700; font-size: 1.05rem;
+  font-family: var(--display); font-weight: 400; font-size: 1.05rem;
   border: 1px solid rgba(232,223,200,0.08);
 }
 .blighttrack .safe { background: rgba(76,154,90,0.18); color: var(--teal); }
@@ -270,12 +274,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 }
 .section-card:hover { text-decoration: none; background: var(--panel-raised); }
 .section-card .count {
-  font-family: var(--display); font-weight: 700; font-size: 1.9rem; line-height: 1.1;
+  font-family: var(--display); font-weight: 400; font-size: 1.9rem; line-height: 1.1;
   color: var(--accent, var(--gold));
 }
 .section-card .label {
   display: block; margin-top: 0.2rem;
-  font-family: var(--display); font-weight: 600; font-size: 0.98rem; letter-spacing: 0.03em;
+  font-family: var(--display); font-weight: 400; font-size: 0.98rem; letter-spacing: 0.03em;
   color: var(--parchment);
 }
 .section-card:hover .label { color: var(--gold); }
@@ -305,7 +309,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   margin-bottom: 0.6rem;
 }
 .ec-card .tag {
-  display: inline-block; font-size: 0.9rem; font-weight: 600;
+  display: inline-block; font-size: 0.9rem; font-weight: 400;
   padding: 0.05rem 0.55rem; border-radius: 2px;
   background: var(--gold-soft); color: var(--gold);
   border: 1px solid rgba(201,162,74,0.25);
@@ -322,8 +326,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 1.02rem; }
 th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--border); }
 th {
-  font-family: var(--display); color: var(--gold);
-  font-weight: 600; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: none;
+  font-family: var(--body); font-style: italic; color: var(--gold);
+  font-weight: 400; font-size: 1rem; letter-spacing: 0; text-transform: none;
   border-bottom: 1px solid var(--gold-line);
 }
 tr:hover td { background: rgba(232,223,200,0.025); }
@@ -339,7 +343,7 @@ tr:hover td { background: rgba(232,223,200,0.025); }
 .rule-block .rb-label {
   display: flex; align-items: center; gap: 0.7rem;
   font-family: var(--display);
-  font-weight: 600; color: var(--accent, var(--gold));
+  font-weight: 400; color: var(--accent, var(--gold));
   font-size: 1rem; text-transform: none; letter-spacing: 0.03em;
   margin-bottom: 0.55rem;
 }
@@ -349,7 +353,7 @@ tr:hover td { background: rgba(232,223,200,0.025); }
   background: transparent;
   border: 1px solid var(--accent, var(--gold));
   color: var(--accent, var(--gold));
-  font-family: var(--display); font-weight: 700; font-size: 1.05rem;
+  font-family: var(--display); font-weight: 400; font-size: 1.05rem;
   flex-shrink: 0;
 }
 .rule-block p { margin: 0; color: var(--muted); font-size: 1.06rem; }
@@ -378,8 +382,8 @@ footer { text-align: center; padding: 3rem 1.5rem 2rem; color: var(--muted); fon
 /* ── Download links ──────────────────────────────────────── */
 .dl-btn {
   display: inline-flex; align-items: center; gap: 0.45rem;
-  font-family: var(--display);
-  font-size: 0.88rem; font-weight: 600; letter-spacing: 0.04em;
+  font-family: var(--body);
+  font-size: 1.05rem; font-weight: 400; letter-spacing: 0.02em;
   padding: 0.55rem 1.05rem; border-radius: 2px;
   background: transparent; color: var(--gold);
   border: 1px solid var(--gold-line);
