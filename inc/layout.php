@@ -9,7 +9,7 @@ function render_head(string $title): void { ?>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= $title ?></title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
 <link rel="icon" href="favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
@@ -26,7 +26,7 @@ function render_nav(string $current): void {
     echo '<button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="sidenav"><span></span><span></span><span></span></button>', "\n";
     echo '<div class="sidenav-overlay" id="sidenavOverlay"></div>', "\n";
     echo '<nav class="sidenav" id="sidenav">', "\n";
-    echo '  <a class="brand" href="index.html">Ellowyn<br>Chronicles</a>', "\n";
+    echo '  <a class="brand" href="index.html">Ellowyn Chronicles</a>', "\n";
     $open = null;
     foreach ($items as $it) {
         $href = $it['slug'] . '.html';
