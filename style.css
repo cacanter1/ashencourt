@@ -103,11 +103,12 @@ a { color: var(--gold); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
-/* ── Sidebar nav: a fixed, gilt-edged spine ──────────── */
+/* ── Sidebar nav: a gilt-edged spine that scrolls with the page ── */
+/* body is the positioning box, so the sidebar column runs the full page height */
+body { position: relative; min-height: 100vh; }
 .sidenav {
-  position: fixed; top: 0; bottom: 0; left: 0;
-  width: 236px;
-  overflow-y: auto;
+  position: absolute; top: 0; bottom: 0; left: 0;
+  width: 280px;
   background: #0E1117;
   border-right: 1px solid var(--border);
   box-shadow: inset -1px 0 0 rgba(201,162,74,0.12);
@@ -115,19 +116,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   display: flex; flex-direction: column; gap: 0.05rem;
   z-index: 100;
   transition: transform 0.25s ease;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
 }
 .sidenav .brand {
   font-family: var(--display);
   font-weight: 400;
-  font-size: 1.14rem;
+  font-size: 1.48rem;
   line-height: 1.25;
   letter-spacing: 0.01em;
   white-space: nowrap;
   color: var(--gold);
   margin-bottom: 1.4rem;
-  padding: 0 0.7rem 1.2rem;
+  padding: 0 0.3rem 1.2rem;
   border-bottom: 1px solid var(--border);
   display: block;
 }
@@ -180,6 +179,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 
 @media (max-width: 900px) {
   .sidenav {
+    position: fixed;
+    overflow-y: auto;
+    padding-top: 4.75rem; /* clears the close button */
     transform: translateX(-100%);
     box-shadow: 8px 0 32px rgba(0,0,0,0.6);
   }
@@ -216,7 +218,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 }
 
 /* ── Layout ──────────────────────────────────────────── */
-.page-content { margin-left: 236px; }
+.page-content { margin-left: 280px; }
 @media (max-width: 900px) { .page-content { margin-left: 0; padding-top: 3.5rem; } }
 
 .wrap { max-width: 940px; margin: 0 auto; padding: 0 1.75rem 5rem; }
