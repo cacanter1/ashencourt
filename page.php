@@ -38,8 +38,8 @@ if ($p['kind'] === 'raw') {                        // home page: free-form body 
         ['', 'quests', $stats['quests'], 'Quests', 'Revealed one at a time, path to the Final Quest'],
         ['', 'tiles', $stats['tiles'], 'Realm Tiles', 'The modular octagon-tile board'],
         ['tier-boss', 'doom-track', 13, 'Blight Track', 'The shared pressure clock'],
-        ['tier-boss', 'dark-pacts', $stats['dark_pacts'], 'Dark Pacts', 'Bargains struck at Corruption 0'],
-        ['', 'fate', 18, 'Fate Tokens', 'The bag that drives every round'],
+        ['tier-boss', 'dark-pacts', $stats['dark_pacts'], 'Dark Pacts', 'Drawn when Corruption hits 6 or 0'],
+        ['', 'fate', 19, 'Fate Tokens', 'The bag that drives every round'],
         ['', 'merchant', 1, 'The Merchant', 'Travelling NPC &amp; trade rules'],
         ['', 'ultimates', $n('ultimate'), 'Ultimates', 'Level 5 signature powers'],
     ];
