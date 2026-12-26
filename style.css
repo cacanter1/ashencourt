@@ -105,7 +105,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 
 /* ── Sidebar nav: a gilt-edged spine that scrolls with the page ── */
 /* body is the positioning box, so the sidebar column runs the full page height */
-body { position: relative; min-height: 100vh; }
+body { position: relative; min-height: 100vh; display: flow-root; } /* flow-root stops the first child's top margin pushing the sidebar down */
 .sidenav {
   position: absolute; top: 0; bottom: 0; left: 0;
   width: 280px;
@@ -120,17 +120,21 @@ body { position: relative; min-height: 100vh; }
 .sidenav .brand {
   font-family: var(--display);
   font-weight: 400;
-  font-size: 1.48rem;
-  line-height: 1.25;
+  font-size: 1.63rem;
+  line-height: 1.15;
   letter-spacing: 0.01em;
-  white-space: nowrap;
   color: var(--gold);
   margin-bottom: 1.4rem;
   padding: 0 0.3rem 1.2rem;
   border-bottom: 1px solid var(--border);
-  display: block;
+  display: flex; align-items: center; gap: 0.7rem;
 }
 .sidenav .brand:hover { text-decoration: none; color: var(--parchment); }
+/* Eight-pointed star beside the name */
+.sidenav .brand-star { width: 2.4rem; height: 2.4rem; flex-shrink: 0; }
+.sidenav .brand-star polygon { fill: var(--gold); }
+.sidenav .brand-star circle { fill: #0E1117; }
+.sidenav .brand:hover .brand-star polygon { fill: var(--parchment); }
 
 .sidenav a.navlink,
 .navgroup a {
