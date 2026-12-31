@@ -46,7 +46,7 @@ function card_item(array $c): string {
 
 function card_spell(array $c): string {
     $d = $c['d']; $school = strtolower(preg_replace('/[^A-Za-z]/', '', $d['school']));
-    return '<div class="col-sm-6 col-lg-4 js-card"' . attrs($c) . '><article class="ec-card spell-card school-' . $school . '">'
+    return '<div class="col-md-6 js-card"' . attrs($c) . '><article class="ec-card spell-card school-' . $school . '">'
       . '<figure class="spell-art">' . img('spell-image', $d['image'], $c['name'])
       . "<figcaption><span class=\"spell-school\">{$d['school']} &middot; INT {$d['int_req']}+</span><h3>" . e($c['name']) . '</h3></figcaption></figure>'
       . "<div class=\"spell-body\"><p class=\"spell-test\"><b>Test:</b> {$d['test']}</p><p><b>Effect:</b> {$d['effect']}</p>"

@@ -425,7 +425,7 @@ footer { text-align: center; padding: 3rem 1.5rem 2rem; color: var(--muted); fon
   border: 1px solid var(--border-strong);
 }
 
-/* ── Spell gallery: full portrait art with the name laid over it ── */
+/* ── Spell gallery: two per row, wide (16:9) art on top, text below ── */
 .spell-grid { margin-top: 0.25rem; margin-bottom: 1.5rem; }
 .ec-card.spell-card {
   height: 100%; margin: 0; padding: 0;
@@ -433,16 +433,13 @@ footer { text-align: center; padding: 3rem 1.5rem 2rem; color: var(--muted); fon
   border-top: 3px solid var(--school, var(--gold));
 }
 .ec-card.spell-card::after { content: none; }
-.spell-card .spell-art { position: relative; margin: 0; aspect-ratio: 2 / 3; background: #0E1117; }
-.spell-card .spell-image { display: block; width: 100%; height: 100%; object-fit: cover; }
-.spell-card figcaption {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  padding: 3.5rem 1.1rem 0.85rem;
-  background: linear-gradient(180deg, rgba(18,22,29,0) 0%, rgba(18,22,29,0.82) 45%, rgba(26,35,48,0.97) 100%);
-}
+.spell-card .spell-art { margin: 0; }
+/* the whole painting, uncropped and uncovered */
+.spell-card .spell-image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--border); }
+.spell-card figcaption { padding: 0.9rem 1.25rem 0; }
 .spell-card .spell-school { display: block; font-style: italic; font-size: 0.98rem; color: var(--school, var(--gold)); }
-.spell-card figcaption h3 { margin: 0.1rem 0 0; font-size: 1.4rem; line-height: 1.15; color: var(--parchment); }
-.spell-card .spell-body { display: flex; flex-direction: column; flex: 1; padding: 0.9rem 1.1rem 1.1rem; }
+.spell-card figcaption h3 { margin: 0.1rem 0 0; font-size: 1.55rem; line-height: 1.15; color: var(--parchment); }
+.spell-card .spell-body { display: flex; flex-direction: column; flex: 1; padding: 0.75rem 1.25rem 1.25rem; }
 .spell-card .spell-body p { margin: 0 0 0.6rem; font-size: 1.05rem; line-height: 1.45; }
 .spell-card .spell-test { color: var(--muted); }
 .spell-card .spell-upcast { padding-top: 0.6rem; border-top: 1px solid var(--border); color: var(--muted); }
