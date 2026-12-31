@@ -77,7 +77,7 @@ switch ($slug) {
         break;
     case 'monsters':   render_sections(cards('monster'), 'card_monster'); break;
     case 'items':      render_sections(cards('item'), 'card_item'); break;
-    case 'spells':     render_sections(cards('spell'), 'card_spell', false); break;
+    case 'spells':     render_sections(cards('spell'), 'card_spell', false, true); break;
     case 'quests':
         $all = cards('quest');
         render_sections(array_filter($all, fn($c) => !$c['d']['final']), 'card_quest', true, false, false);
