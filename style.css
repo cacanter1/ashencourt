@@ -425,32 +425,39 @@ footer { text-align: center; padding: 3rem 1.5rem 2rem; color: var(--muted); fon
   border: 1px solid var(--border-strong);
 }
 
-/* ── Spell gallery: two per row, wide (16:9) art on top, text below ── */
-.spell-grid { margin-top: 0.25rem; margin-bottom: 1.5rem; }
-.ec-card.spell-card {
+/* ── Art cards (Spells and Items pages): two per row, the whole painting on top, text below ── */
+.art-grid { margin-top: 0.25rem; margin-bottom: 1.5rem; }
+.ec-card.art-card {
   height: 100%; margin: 0; padding: 0;
   display: flex; flex-direction: column;
-  border-top: 3px solid var(--school, var(--gold));
+  border-top: 3px solid var(--card-accent, var(--gold));
 }
-.ec-card.spell-card::after { content: none; }
-.spell-card .spell-art { margin: 0; }
-/* the whole painting, uncropped and uncovered */
-.spell-card .spell-image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--border); }
-.spell-card figcaption { padding: 0.9rem 1.25rem 0; }
-.spell-card .spell-school { display: block; font-style: italic; font-size: 0.98rem; color: var(--school, var(--gold)); }
-.spell-card figcaption h3 { margin: 0.1rem 0 0; font-size: 1.55rem; line-height: 1.15; color: var(--parchment); }
-.spell-card .spell-body { display: flex; flex-direction: column; flex: 1; padding: 0.75rem 1.25rem 1.25rem; }
-.spell-card .spell-body p { margin: 0 0 0.6rem; font-size: 1.05rem; line-height: 1.45; }
-.spell-card .spell-test { color: var(--muted); }
-.spell-card .spell-upcast { padding-top: 0.6rem; border-top: 1px solid var(--border); color: var(--muted); }
-.spell-card .spell-upcast b { color: var(--gold); }
-.spell-card .flavour { margin-top: auto !important; margin-bottom: 0 !important; padding-top: 0.3rem; font-size: 1rem; }
-.school-evocation     { --school: #D0574A; }
-.school-conjuration   { --school: #D0574A; }
-.school-restoration   { --school: #5DB46B; }
-.school-warding       { --school: #C9A24A; }
-.school-divination    { --school: #A58BE0; }
-.school-transmutation { --school: #6F93D6; }
+.ec-card.art-card::after { content: none; }
+.art-card .art-figure { margin: 0; }
+.art-card .art-image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--border); }
+.item-card .art-image { aspect-ratio: 3 / 2; }   /* item paintings are 3:2 */
+.art-card figcaption { padding: 0.9rem 1.25rem 0; }
+.art-card .art-kicker { display: block; font-style: italic; font-size: 0.98rem; color: var(--card-accent, var(--gold)); }
+.art-card figcaption h3 { margin: 0.1rem 0 0; font-size: 1.55rem; line-height: 1.15; color: var(--parchment); }
+.art-card .art-body { display: flex; flex-direction: column; flex: 1; padding: 0.75rem 1.25rem 1.25rem; }
+.art-card .art-body p { margin: 0 0 0.6rem; font-size: 1.05rem; line-height: 1.45; }
+.art-card .art-note { color: var(--muted); }
+.art-card .art-extra { padding-top: 0.6rem; border-top: 1px solid var(--border); color: var(--muted); }
+.art-card .art-extra b { color: var(--gold); }
+.art-card .flavour { margin-top: auto !important; margin-bottom: 0 !important; padding-top: 0.3rem; font-size: 1rem; }
+/* spell schools */
+.school-evocation     { --card-accent: #D0574A; }
+.school-conjuration   { --card-accent: #D0574A; }
+.school-restoration   { --card-accent: #5DB46B; }
+.school-warding       { --card-accent: #C9A24A; }
+.school-divination    { --card-accent: #A58BE0; }
+.school-transmutation { --card-accent: #6F93D6; }
+/* item rarities */
+.rarity-starting       { --card-accent: #C9A24A; }
+.rarity-common         { --card-accent: #A39C8C; }
+.rarity-uncommon       { --card-accent: #5DB46B; }
+.rarity-rare           { --card-accent: #6F93D6; }
+.rarity-legendaryrelic { --card-accent: #A58BE0; }
 
 /* Shared float-right card portrait, used by item/monster/story/spell/quest cards.
    Kept as one rule to avoid the same five properties drifting out of sync. */

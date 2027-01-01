@@ -37,20 +37,23 @@ function card_monster(array $c): string {
 function card_item(array $c): string {
     $d = $c['d'];
     $cost = $d['cost'] !== null ? $d['cost'] . ' gold' : '&mdash;';
-    return '<div class="ec-card js-card"' . attrs($c) . '>' . img('item-portrait', $d['image'], $c['name'])
-      . "<div class=\"meta\">{$d['meta_type']} &middot; $cost</div><h3>" . e($c['name']) . "</h3><p class=\"muted\">{$d['hero']}</p>"
+    $rarity = strtolower(preg_replace('/[^A-Za-z]/', '', $c['rarity']));
+    return '<div class="col-md-6 js-card"' . attrs($c) . '><article class="ec-card art-card item-card rarity-' . $rarity . '">'
+      . '<figure class="art-figure">' . img('art-image', $d['image'], $c['name'])
+      . "<figcaption><span class=\"art-kicker\">{$d['meta_type']} &middot; $cost</span><h3>" . e($c['name']) . '</h3></figcaption></figure>'
+      . "<div class=\"art-body\"><p class=\"art-note\">{$d['hero']}</p>"
       . ($d['passive'] ? "<p><b>Passive:</b> {$d['passive']}</p>" : '')
-      . ($d['active'] ? "<p><b>{$d['action_label']}:</b> {$d['active']}</p>" : '')
-      . "<p class=\"flavour\">{$d['flavour']}</p></div>";
+      . ($d['active'] ? "<p class=\"art-extra\"><b>{$d['action_label']}:</b> {$d['active']}</p>" : '')
+      . "<p class=\"flavour\">{$d['flavour']}</p></div></article></div>";
 }
 
 function card_spell(array $c): string {
     $d = $c['d']; $school = strtolower(preg_replace('/[^A-Za-z]/', '', $d['school']));
-    return '<div class="col-md-6 js-card"' . attrs($c) . '><article class="ec-card spell-card school-' . $school . '">'
-      . '<figure class="spell-art">' . img('spell-image', $d['image'], $c['name'])
-      . "<figcaption><span class=\"spell-school\">{$d['school']} &middot; INT {$d['int_req']}+</span><h3>" . e($c['name']) . '</h3></figcaption></figure>'
-      . "<div class=\"spell-body\"><p class=\"spell-test\"><b>Test:</b> {$d['test']}</p><p><b>Effect:</b> {$d['effect']}</p>"
-      . "<p class=\"spell-upcast\"><b>Upcast:</b> {$d['upcast']}</p><p class=\"flavour\">{$d['flavour']}</p></div></article></div>";
+    return '<div class="col-md-6 js-card"' . attrs($c) . '><article class="ec-card art-card spell-card school-' . $school . '">'
+      . '<figure class="art-figure">' . img('art-image', $d['image'], $c['name'])
+      . "<figcaption><span class=\"art-kicker\">{$d['school']} &middot; INT {$d['int_req']}+</span><h3>" . e($c['name']) . '</h3></figcaption></figure>'
+      . "<div class=\"art-body\"><p class=\"art-note\"><b>Test:</b> {$d['test']}</p><p><b>Effect:</b> {$d['effect']}</p>"
+      . "<p class=\"art-extra\"><b>Upcast:</b> {$d['upcast']}</p><p class=\"flavour\">{$d['flavour']}</p></div></article></div>";
 }
 
 function card_quest(array $c): string {

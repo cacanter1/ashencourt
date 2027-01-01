@@ -76,7 +76,7 @@ switch ($slug) {
         foreach ($heroes as $h) echo card_hero($h), "\n";
         break;
     case 'monsters':   render_sections(cards('monster'), 'card_monster'); break;
-    case 'items':      render_sections(cards('item'), 'card_item'); break;
+    case 'items':      render_sections(cards('item'), 'card_item', false, true); break;
     case 'spells':     render_sections(cards('spell'), 'card_spell', false, true); break;
     case 'quests':
         $all = cards('quest');
